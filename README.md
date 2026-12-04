@@ -15,9 +15,9 @@ Følg dine pakker fra **PostNord**, **Bring** og **GLS** direkte i Home Assistan
 
 ## Installation
 
-**HACS:** [![Åbn i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tntdruid&repository=pakkesporing&category=integration)
+**Marketplace (HACS):** [![Åbn i Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tntdruid&repository=pakkesporing&category=integration)
 
-Eller i HACS: ⋮ → *Custom repositories* → `https://github.com/Tntdruid/pakkesporing` (type *Integration*). Installér *Pakkesporing* og genstart Home Assistant.
+Eller i Marketplace: ⋮ → *Custom repositories* → `https://github.com/Tntdruid/pakkesporing` (type *Integration*). Installér *Pakkesporing* og genstart Home Assistant.
 
 **Manuelt:** Kopiér `custom_components/pakkesporing` til `config/custom_components/` og genstart.
 
