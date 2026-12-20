@@ -10,7 +10,8 @@
           "bring_api_key": "Bring API-nøgle",
           "enable_gls": "Aktivér GLS (eksperimentel)",
           "scan_interval": "Opdateringsinterval",
-          "remove_after_days": "Fjern leverede pakker efter"
+          "remove_after_days": "Fjern leverede pakker efter",
+          "imap_entry": "Find pakker i e-mail"
         },
         "data_description": {
           "postnord_api_key": "Gratis nøgle fra developer.postnord.com (Track and Trace). Lad feltet stå tomt for at slå PostNord fra.",
@@ -18,7 +19,8 @@
           "bring_api_key": "Opret en nøgle på mybring.com under Kontoindstillinger → API.",
           "enable_gls": "Bruger GLS' offentlige sporingsside. Kræver ingen nøgle, men kan holde op med at virke uden varsel.",
           "scan_interval": "Hvor tit pakkerne opdateres (minutter).",
-          "remove_after_days": "Antal dage efter levering/retur, før pakken fjernes automatisk. 0 = aldrig."
+          "remove_after_days": "Antal dage efter levering/retur, før pakken fjernes automatisk. 0 = aldrig.",
+          "imap_entry": "Vælg en IMAP-konto (sat op i IMAP-integrationen). Nye mails scannes for trackingnumre, som tilføjes automatisk. Vælg - for at slå det fra."
         }
       }
     },
@@ -43,7 +45,8 @@
           "bring_api_key": "Bring API-nøgle",
           "enable_gls": "Aktivér GLS (eksperimentel)",
           "scan_interval": "Opdateringsinterval",
-          "remove_after_days": "Fjern leverede pakker efter"
+          "remove_after_days": "Fjern leverede pakker efter",
+          "imap_entry": "Find pakker i e-mail"
         },
         "data_description": {
           "postnord_api_key": "Gratis nøgle fra developer.postnord.com (Track and Trace). Lad feltet stå tomt for at slå PostNord fra.",
@@ -51,7 +54,8 @@
           "bring_api_key": "Opret en nøgle på mybring.com under Kontoindstillinger → API.",
           "enable_gls": "Bruger GLS' offentlige sporingsside. Kræver ingen nøgle, men kan holde op med at virke uden varsel.",
           "scan_interval": "Hvor tit pakkerne opdateres (minutter).",
-          "remove_after_days": "Antal dage efter levering/retur, før pakken fjernes automatisk. 0 = aldrig."
+          "remove_after_days": "Antal dage efter levering/retur, før pakken fjernes automatisk. 0 = aldrig.",
+          "imap_entry": "Vælg en IMAP-konto (sat op i IMAP-integrationen). Nye mails scannes for trackingnumre, som tilføjes automatisk. Vælg - for at slå det fra."
         }
       }
     },

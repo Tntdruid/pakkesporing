@@ -202,6 +202,15 @@ class PakkesporingCoordinator(DataUpdateCoordinator[ParcelData]):
         await self.async_refresh()
         return parcel
 
+    async def async_add_parcels(
+        self, parcels: list[tuple[str, str | None]], source: str
+    ) -> None:
+        """Add several parcels (number, name) and refresh once."""
+        for number, name in parcels:
+            self.store.add(number, name, None, source=source)
+        await self.store.async_save()
+        await self.async_refresh()
+
     async def async_remove_parcel(self, tracking_number: str) -> bool:
         if not self.store.remove(tracking_number):
             return False

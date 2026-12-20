@@ -11,6 +11,7 @@ CONF_BRING_API_KEY = "bring_api_key"
 CONF_ENABLE_GLS = "enable_gls"
 CONF_SCAN_INTERVAL = "scan_interval"
 CONF_REMOVE_AFTER_DAYS = "remove_after_days"
+CONF_IMAP_ENTRY = "imap_entry"
 
 DEFAULT_SCAN_INTERVAL = 30  # minutes
 MIN_SCAN_INTERVAL = 10
@@ -25,6 +26,9 @@ SERVICE_REMOVE_PARCEL = "remove_parcel"
 SERVICE_REFRESH = "refresh"
 
 EVENT_STATUS_CHANGED = f"{DOMAIN}_status_changed"
+EVENT_PARCEL_FOUND = f"{DOMAIN}_parcel_found"
+IMAP_DOMAIN = "imap"
+IMAP_EVENT = "imap_content"
 
 STORAGE_KEY = f"{DOMAIN}.parcels"
 STORAGE_VERSION = 1

@@ -110,6 +110,7 @@ class ParcelSensor(PakkesporingEntity, SensorEntity):
             "events": [e.as_dict() for e in result.events[:MAX_EVENTS_IN_ATTRIBUTES]] if result else [],
             "tracking_url": carrier.public_url(parcel.tracking_number) if carrier else None,
             "added": parcel.added,
+            "source": parcel.source,
             "last_checked": _iso(state.last_checked),
             "error": state.error,
         }

@@ -10,7 +10,8 @@
           "bring_api_key": "Bring API key",
           "enable_gls": "Enable GLS (experimental)",
           "scan_interval": "Update interval",
-          "remove_after_days": "Remove delivered parcels after"
+          "remove_after_days": "Remove delivered parcels after",
+          "imap_entry": "Find parcels in e-mail"
         },
         "data_description": {
           "postnord_api_key": "Free key from developer.postnord.com (Track and Trace). Leave empty to disable PostNord.",
@@ -18,7 +19,8 @@
           "bring_api_key": "Create a key on mybring.com under Account settings → API.",
           "enable_gls": "Uses GLS' public tracking page. No key needed, but it may stop working without notice.",
           "scan_interval": "How often parcels are updated (minutes).",
-          "remove_after_days": "Days after delivery/return before the parcel is removed automatically. 0 = never."
+          "remove_after_days": "Days after delivery/return before the parcel is removed automatically. 0 = never.",
+          "imap_entry": "Choose an IMAP account (set up in the IMAP integration). New e-mails are scanned for tracking numbers, which are added automatically. Choose - to turn it off."
         }
       }
     },
@@ -43,7 +45,8 @@
           "bring_api_key": "Bring API key",
           "enable_gls": "Enable GLS (experimental)",
           "scan_interval": "Update interval",
-          "remove_after_days": "Remove delivered parcels after"
+          "remove_after_days": "Remove delivered parcels after",
+          "imap_entry": "Find parcels in e-mail"
         },
         "data_description": {
           "postnord_api_key": "Free key from developer.postnord.com (Track and Trace). Leave empty to disable PostNord.",
@@ -51,7 +54,8 @@
           "bring_api_key": "Create a key on mybring.com under Account settings → API.",
           "enable_gls": "Uses GLS' public tracking page. No key needed, but it may stop working without notice.",
           "scan_interval": "How often parcels are updated (minutes).",
-          "remove_after_days": "Days after delivery/return before the parcel is removed automatically. 0 = never."
+          "remove_after_days": "Days after delivery/return before the parcel is removed automatically. 0 = never.",
+          "imap_entry": "Choose an IMAP account (set up in the IMAP integration). New e-mails are scanned for tracking numbers, which are added automatically. Choose - to turn it off."
         }
       }
     },

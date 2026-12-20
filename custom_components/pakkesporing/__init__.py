@@ -22,6 +22,7 @@ from .const import (
     CONF_BRING_API_KEY,
     CONF_BRING_API_UID,
     CONF_ENABLE_GLS,
+    CONF_IMAP_ENTRY,
     CONF_POSTNORD_API_KEY,
     DOMAIN,
     SERVICE_ADD_PARCEL,
@@ -29,6 +30,7 @@ from .const import (
     SERVICE_REMOVE_PARCEL,
 )
 from .coordinator import PakkesporingCoordinator
+from .mail_watcher import async_setup_email_watcher
 from .store import ParcelStore
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.TEXT, Platform.BUTTON]
@@ -143,6 +145,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: PakkesporingConfigEntry)
     entry.runtime_data = PakkesporingData(coordinator=coordinator, store=store)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload))
+
+    if imap_entry := entry.options.get(CONF_IMAP_ENTRY):
+        entry.async_on_unload(
+            async_setup_email_watcher(hass, entry, coordinator, imap_entry)
+        )
     return True
 
 

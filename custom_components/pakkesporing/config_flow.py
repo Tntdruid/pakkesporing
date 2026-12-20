@@ -14,6 +14,10 @@ from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
@@ -24,12 +28,14 @@ from .const import (
     CONF_BRING_API_KEY,
     CONF_BRING_API_UID,
     CONF_ENABLE_GLS,
+    CONF_IMAP_ENTRY,
     CONF_POSTNORD_API_KEY,
     CONF_REMOVE_AFTER_DAYS,
     CONF_SCAN_INTERVAL,
     DEFAULT_REMOVE_AFTER_DAYS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    IMAP_DOMAIN,
     MIN_SCAN_INTERVAL,
     NAME,
 )
@@ -44,7 +50,22 @@ _SECRET = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 _EMAIL = TextSelector(TextSelectorConfig(type=TextSelectorType.EMAIL))
 
 
-def _schema(defaults: dict[str, Any]) -> vol.Schema:
+_NO_EMAIL = "none"
+
+
+def _imap_selector(hass: HomeAssistant) -> SelectSelector:
+    options = [SelectOptionDict(value=_NO_EMAIL, label="-")] + [
+        SelectOptionDict(value=e.entry_id, label=e.title)
+        for e in hass.config_entries.async_entries(IMAP_DOMAIN)
+    ]
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=options, mode=SelectSelectorMode.DROPDOWN
+        )
+    )
+
+
+def _schema(hass: HomeAssistant, defaults: dict[str, Any]) -> vol.Schema:
     def opt(key: str) -> vol.Optional:
         value = defaults.get(key)
         return vol.Optional(key, description={"suggested_value": value} if value else None)
@@ -70,13 +91,16 @@ def _schema(defaults: dict[str, Any]) -> vol.Schema:
             ): NumberSelector(
                 NumberSelectorConfig(min=0, max=60, step=1, unit_of_measurement="d", mode=NumberSelectorMode.BOX)
             ),
+            vol.Optional(
+                CONF_IMAP_ENTRY, default=defaults.get(CONF_IMAP_ENTRY) or _NO_EMAIL
+            ): _imap_selector(hass),
         }
     )
 
 
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
     data = {k: v.strip() if isinstance(v, str) else v for k, v in user_input.items()}
-    data = {k: v for k, v in data.items() if v not in ("", None)}
+    data = {k: v for k, v in data.items() if v not in ("", None, _NO_EMAIL)}
     for key in (CONF_SCAN_INTERVAL, CONF_REMOVE_AFTER_DAYS):
         if key in data:
             data[key] = int(data[key])
@@ -132,7 +156,7 @@ class PakkesporingConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=_schema(user_input or {}),
+            data_schema=_schema(self.hass, user_input or {}),
             errors=errors,
         )
 
@@ -155,6 +179,6 @@ class PakkesporingOptionsFlow(OptionsFlow):
 
         return self.async_show_form(
             step_id="init",
-            data_schema=_schema(user_input or dict(self.config_entry.options)),
+            data_schema=_schema(self.hass, user_input or dict(self.config_entry.options)),
             errors=errors,
         )

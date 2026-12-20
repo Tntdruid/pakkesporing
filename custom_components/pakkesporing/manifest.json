@@ -1,6 +1,9 @@
 {
   "domain": "pakkesporing",
   "name": "Pakkesporing",
+  "after_dependencies": [
+    "imap"
+  ],
   "codeowners": [],
   "config_flow": true,
   "dependencies": [],
@@ -10,5 +13,5 @@
   "issue_tracker": "https://github.com/Tntdruid/pakkesporing/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
