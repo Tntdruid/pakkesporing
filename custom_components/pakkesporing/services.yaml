@@ -1,0 +1,29 @@
+add_parcel:
+  fields:
+    tracking_number:
+      required: true
+      example: "00370712345678901234"
+      selector:
+        text:
+    name:
+      example: "Nye løbesko"
+      selector:
+        text:
+    carrier:
+      selector:
+        select:
+          translation_key: carrier
+          options:
+            - postnord
+            - bring
+            - gls
+
+remove_parcel:
+  fields:
+    tracking_number:
+      required: true
+      example: "00370712345678901234"
+      selector:
+        text:
+
+refresh:

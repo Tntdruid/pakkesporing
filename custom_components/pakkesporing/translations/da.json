@@ -1,0 +1,154 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pakkesporing",
+        "description": "Indtast API-nøgler til de fragtfirmaer, du vil bruge. Mindst ét skal være slået til.",
+        "data": {
+          "postnord_api_key": "PostNord API-nøgle",
+          "bring_api_uid": "Bring API-bruger (Mybring e-mail)",
+          "bring_api_key": "Bring API-nøgle",
+          "enable_gls": "Aktivér GLS (eksperimentel)",
+          "scan_interval": "Opdateringsinterval",
+          "remove_after_days": "Fjern leverede pakker efter"
+        },
+        "data_description": {
+          "postnord_api_key": "Gratis nøgle fra developer.postnord.com (Track and Trace). Lad feltet stå tomt for at slå PostNord fra.",
+          "bring_api_uid": "E-mailadressen på din Mybring-konto.",
+          "bring_api_key": "Opret en nøgle på mybring.com under Kontoindstillinger → API.",
+          "enable_gls": "Bruger GLS' offentlige sporingsside. Kræver ingen nøgle, men kan holde op med at virke uden varsel.",
+          "scan_interval": "Hvor tit pakkerne opdateres (minutter).",
+          "remove_after_days": "Antal dage efter levering/retur, før pakken fjernes automatisk. 0 = aldrig."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API-nøglen blev afvist.",
+      "cannot_connect": "Kunne ikke kontakte fragtfirmaet.",
+      "no_carrier": "Mindst ét fragtfirma skal være sat op.",
+      "bring_incomplete": "Bring kræver både API-bruger og API-nøgle."
+    },
+    "abort": {
+      "single_instance_allowed": "Pakkesporing er allerede sat op."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pakkesporing",
+        "description": "Indtast API-nøgler til de fragtfirmaer, du vil bruge. Mindst ét skal være slået til.",
+        "data": {
+          "postnord_api_key": "PostNord API-nøgle",
+          "bring_api_uid": "Bring API-bruger (Mybring e-mail)",
+          "bring_api_key": "Bring API-nøgle",
+          "enable_gls": "Aktivér GLS (eksperimentel)",
+          "scan_interval": "Opdateringsinterval",
+          "remove_after_days": "Fjern leverede pakker efter"
+        },
+        "data_description": {
+          "postnord_api_key": "Gratis nøgle fra developer.postnord.com (Track and Trace). Lad feltet stå tomt for at slå PostNord fra.",
+          "bring_api_uid": "E-mailadressen på din Mybring-konto.",
+          "bring_api_key": "Opret en nøgle på mybring.com under Kontoindstillinger → API.",
+          "enable_gls": "Bruger GLS' offentlige sporingsside. Kræver ingen nøgle, men kan holde op med at virke uden varsel.",
+          "scan_interval": "Hvor tit pakkerne opdateres (minutter).",
+          "remove_after_days": "Antal dage efter levering/retur, før pakken fjernes automatisk. 0 = aldrig."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API-nøglen blev afvist.",
+      "cannot_connect": "Kunne ikke kontakte fragtfirmaet.",
+      "no_carrier": "Mindst ét fragtfirma skal være sat op.",
+      "bring_incomplete": "Bring kræver både API-bruger og API-nøgle."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "parcel": {
+        "name": "Pakke",
+        "state": {
+          "unknown": "Ukendt",
+          "registered": "Registreret",
+          "in_transit": "Undervejs",
+          "out_for_delivery": "Ude til levering",
+          "ready_for_pickup": "Klar til afhentning",
+          "delivered": "Leveret",
+          "returned": "Returneret",
+          "exception": "Problem",
+          "not_found": "Ikke fundet"
+        }
+      },
+      "active_parcels": {
+        "name": "Aktive pakker",
+        "unit_of_measurement": "pakker"
+      }
+    },
+    "text": {
+      "add_parcel": {
+        "name": "Tilføj pakke"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Opdater pakker"
+      }
+    }
+  },
+  "selector": {
+    "carrier": {
+      "options": {
+        "postnord": "PostNord",
+        "bring": "Bring",
+        "gls": "GLS"
+      }
+    }
+  },
+  "services": {
+    "add_parcel": {
+      "name": "Tilføj pakke",
+      "description": "Begynd at spore en pakke.",
+      "fields": {
+        "tracking_number": {
+          "name": "Trackingnummer",
+          "description": "Pakkens trackingnummer. Mellemrum ignoreres."
+        },
+        "name": {
+          "name": "Navn",
+          "description": "Valgfrit navn, fx hvad der er i pakken."
+        },
+        "carrier": {
+          "name": "Fragtfirma",
+          "description": "Valgfrit. Udelades det, findes fragtfirmaet automatisk."
+        }
+      }
+    },
+    "remove_parcel": {
+      "name": "Fjern pakke",
+      "description": "Stop med at spore en pakke.",
+      "fields": {
+        "tracking_number": {
+          "name": "Trackingnummer",
+          "description": "Trackingnummeret på pakken, der skal fjernes."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Opdater pakker",
+      "description": "Hent status for alle pakker nu."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Pakkesporing er ikke indlæst."
+    },
+    "invalid_number": {
+      "message": "»{number}« ligner ikke et trackingnummer."
+    },
+    "unknown_parcel": {
+      "message": "Pakken {number} spores ikke."
+    },
+    "carrier_not_configured": {
+      "message": "{carrier} er ikke sat op i Pakkesporing."
+    }
+  }
+}

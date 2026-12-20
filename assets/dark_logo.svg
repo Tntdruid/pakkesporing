@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 256" width="1040" height="256">
+  <svg x="0" y="0" width="256" height="256" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E40AF"/>
+      <stop offset="1" stop-color="#0B1B3A"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCD34D"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6EE7B7"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+
+  <!-- speed lines -->
+  <g stroke="#93C5FD" stroke-linecap="round" stroke-width="14" opacity="0.6">
+    <line x1="58" y1="282" x2="108" y2="282"/>
+    <line x1="40" y1="322" x2="100" y2="322"/>
+    <line x1="66" y1="362" x2="108" y2="362"/>
+  </g>
+
+  <g transform="translate(262 312) scale(1.12) translate(-240 -305)">
+  <!-- shadow -->
+  <ellipse cx="240" cy="432" rx="120" ry="22" fill="#000" opacity="0.28"/>
+
+  <!-- parcel -->
+  <polygon points="130,245 240,300 240,420 130,365" fill="#D97706"/>
+  <polygon points="240,300 350,245 350,365 240,420" fill="#B45309"/>
+  <polygon points="240,190 350,245 240,300 130,245" fill="url(#top)"/>
+  <!-- tape -->
+  <polygon points="174.3,222.9 195.7,212.1 305.7,267.1 284.3,277.9" fill="#FEF3C7" opacity="0.9"/>
+  <polygon points="284.3,277.9 305.7,267.1 305.7,387.1 284.3,397.9" fill="#FDE68A" opacity="0.75"/>
+  <!-- edge highlight -->
+  <polyline points="130,245 240,300 350,245" fill="none" stroke="#FEF3C7" stroke-opacity="0.5"
+            stroke-width="4" stroke-linejoin="round"/>
+
+  </g>
+
+  <!-- location pin -->
+  <path d="M386 70 a62 62 0 0 1 62 62 c0 46 -62 110 -62 110 c0 0 -62 -64 -62 -110 a62 62 0 0 1 62 -62 z"
+        fill="url(#pin)" stroke="#0B1B3A" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="386" cy="132" r="24" fill="#0B1B3A"/>
+</svg>
+  <text x="296" y="150" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="112" fill="#FFFFFF" letter-spacing="-2">Pakkesporing</text>
+  <text x="300" y="210" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="40" fill="#FCD34D" letter-spacing="1">PostNord · Bring · GLS</text>
+</svg>

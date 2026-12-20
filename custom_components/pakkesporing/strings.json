@@ -1,0 +1,154 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pakkesporing",
+        "description": "Enter API keys for the carriers you want to use. At least one must be enabled.",
+        "data": {
+          "postnord_api_key": "PostNord API key",
+          "bring_api_uid": "Bring API user (Mybring e-mail)",
+          "bring_api_key": "Bring API key",
+          "enable_gls": "Enable GLS (experimental)",
+          "scan_interval": "Update interval",
+          "remove_after_days": "Remove delivered parcels after"
+        },
+        "data_description": {
+          "postnord_api_key": "Free key from developer.postnord.com (Track and Trace). Leave empty to disable PostNord.",
+          "bring_api_uid": "The e-mail address of your Mybring account.",
+          "bring_api_key": "Create a key on mybring.com under Account settings → API.",
+          "enable_gls": "Uses GLS' public tracking page. No key needed, but it may stop working without notice.",
+          "scan_interval": "How often parcels are updated (minutes).",
+          "remove_after_days": "Days after delivery/return before the parcel is removed automatically. 0 = never."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected.",
+      "cannot_connect": "Could not reach the carrier.",
+      "no_carrier": "At least one carrier must be set up.",
+      "bring_incomplete": "Bring needs both API user and API key."
+    },
+    "abort": {
+      "single_instance_allowed": "Pakkesporing is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pakkesporing",
+        "description": "Enter API keys for the carriers you want to use. At least one must be enabled.",
+        "data": {
+          "postnord_api_key": "PostNord API key",
+          "bring_api_uid": "Bring API user (Mybring e-mail)",
+          "bring_api_key": "Bring API key",
+          "enable_gls": "Enable GLS (experimental)",
+          "scan_interval": "Update interval",
+          "remove_after_days": "Remove delivered parcels after"
+        },
+        "data_description": {
+          "postnord_api_key": "Free key from developer.postnord.com (Track and Trace). Leave empty to disable PostNord.",
+          "bring_api_uid": "The e-mail address of your Mybring account.",
+          "bring_api_key": "Create a key on mybring.com under Account settings → API.",
+          "enable_gls": "Uses GLS' public tracking page. No key needed, but it may stop working without notice.",
+          "scan_interval": "How often parcels are updated (minutes).",
+          "remove_after_days": "Days after delivery/return before the parcel is removed automatically. 0 = never."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was rejected.",
+      "cannot_connect": "Could not reach the carrier.",
+      "no_carrier": "At least one carrier must be set up.",
+      "bring_incomplete": "Bring needs both API user and API key."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "parcel": {
+        "name": "Parcel",
+        "state": {
+          "unknown": "Unknown",
+          "registered": "Registered",
+          "in_transit": "In transit",
+          "out_for_delivery": "Out for delivery",
+          "ready_for_pickup": "Ready for pickup",
+          "delivered": "Delivered",
+          "returned": "Returned",
+          "exception": "Problem",
+          "not_found": "Not found"
+        }
+      },
+      "active_parcels": {
+        "name": "Active parcels",
+        "unit_of_measurement": "parcels"
+      }
+    },
+    "text": {
+      "add_parcel": {
+        "name": "Add parcel"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh parcels"
+      }
+    }
+  },
+  "selector": {
+    "carrier": {
+      "options": {
+        "postnord": "PostNord",
+        "bring": "Bring",
+        "gls": "GLS"
+      }
+    }
+  },
+  "services": {
+    "add_parcel": {
+      "name": "Add parcel",
+      "description": "Start tracking a parcel.",
+      "fields": {
+        "tracking_number": {
+          "name": "Tracking number",
+          "description": "The parcel's tracking number. Spaces are ignored."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Optional name, e.g. what is in the parcel."
+        },
+        "carrier": {
+          "name": "Carrier",
+          "description": "Optional. If omitted, the carrier is detected automatically."
+        }
+      }
+    },
+    "remove_parcel": {
+      "name": "Remove parcel",
+      "description": "Stop tracking a parcel.",
+      "fields": {
+        "tracking_number": {
+          "name": "Tracking number",
+          "description": "Tracking number of the parcel to remove."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh parcels",
+      "description": "Fetch the status of all parcels now."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Pakkesporing is not loaded."
+    },
+    "invalid_number": {
+      "message": "\"{number}\" does not look like a tracking number."
+    },
+    "unknown_parcel": {
+      "message": "Parcel {number} is not being tracked."
+    },
+    "carrier_not_configured": {
+      "message": "{carrier} is not set up in Pakkesporing."
+    }
+  }
+}
